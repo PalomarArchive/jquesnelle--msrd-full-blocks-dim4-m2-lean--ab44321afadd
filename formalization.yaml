@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions
+  description: 'Resolves the full-block case k = 4, m = 2 of the Maximum Sum-Rank Distance (MSRD) conjecture
+    of Astore and Zullo unconditionally in both odd and even characteristic: for any finite field F =
+    F_q, quadratic extension K/F, and t >= 4 two-dimensional F-subspaces U_1, ..., U_t <= K^4 with sum_i
+    dim_F(U_i cap H) <= 3 for every K-hyperplane H, we prove t <= q - 1.'
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  - cs.IT
+  msc2020:
+  - 94B05
+  - 51E21
+  - 11T71
+  - 15A03
+sources:
+- title: The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/msrd_full_blocks_dim4_m2
+  relationship: other
+  note: Original proof discovered and formalized autonomously by Hermes Agent (Nous Research) and verified
+    in Lean 4; the companion exposition is published in NousResearch/math-and-science.
+- title: On the length of maximum sum-rank distance codes
+  authors:
+  - V. Astore
+  - F. Zullo
+  id: https://arxiv.org/abs/2610.23633
+  type: paper
+  relationship: background
+  note: Formulates the sum-rank MDS length conjecture settled here for full blocks with k = 4, m = 2.
+status:
+  scope: Formally proves MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2 for every finite field F of arbitrary
+    characteristic, quadratic extension K/F, and t >= 4. Sharpness via linearized Reed--Solomon codes
+    and the code-to-system equivalence are presented in the companion paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (hermes-proof-finder)
+    tool_setup: 'Autonomous two-phase proof discovery (Phase A cross-model research and adversarial manuscript
+      review; Phase B parallel Lean 4 formalization with warm Lean LSP, lake build, #print axioms, and
+      lake comparator).'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent and the open-source hermes-proof-finder
+    plugin (https://github.com/NousResearch/proof-finder). Maintained and verified by Jeffrey Quesnelle
+    (Nous Research).
+fidelity:
+  divergences: Challenge.lean formalizes the geometric subspace-system theorem directly; the standard
+    code-to-system dictionary and linearized Reed--Solomon sharpness construction are outside Lean.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against Companion paper Theorem 1.1 (k = 4,
+    m = 2 full-block MSRD conjecture of arXiv:2610.23633) was performed by Hermes Agent''s automated cross-model
+    referee, separately from (1) the automated companion manuscript review and (2) mechanical Lean 4 verification
+    (lake build, #print axioms, and six-kernel lake comparator --paranoid). No human mathematician has
+    independently audited Challenge.lean line by line against the source problem; Jeffrey Quesnelle oversaw
+    pipeline execution and repository maintenance.'
+alignment:
+  namespace: MSRDFullBlocksDim4
+  statements:
+  - source: Companion paper Theorem 1.1 (k = 4, m = 2 full-block MSRD conjecture of arXiv:2610.23633)
+    lean: MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder (Nous
+  Research).
